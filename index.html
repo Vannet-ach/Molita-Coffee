@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Molita Coffee</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+
+    <header>
+      <div class="logo">Molita<span>.</span> Coffee</div>
+      <div class="header-buttons">
+        <button class="pill" id="themeBtn" aria-label="Switch light or dark theme">Theme</button>
+        <button class="pill" id="cartBtn">
+          Your order<span class="count" id="count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero + cup builder -->
+      <section class="hero">
+        <div>
+          <h1>Small-batch coffee for slow mornings.</h1>
+          <p>
+            Molita Coffee roasts every week and pours it fresh in Phnom Penh.
+            Build your cup, add it to your order, and we’ll have it ready at the counter.
+          </p>
+          <a href="#menu" class="btn">See the menu</a>
+        </div>
+
+        <div class="builder" aria-labelledby="builderTitle">
+          <h2 id="builderTitle">Build your cup</h2>
+
+          <svg class="cup" viewBox="0 0 200 180" role="img" aria-label="Your cup, filled to the chosen size">
+            <defs>
+              <clipPath id="clip">
+                <path d="M40 40 H150 L138 140 Q136 160 118 160 H72 Q54 160 52 140 Z"/>
+              </clipPath>
+            </defs>
+            <path d="M150 62 H168 Q186 62 186 84 Q186 108 160 108 H144"
+                  fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>
+            <g clip-path="url(#clip)">
+              <rect x="30" y="40" width="130" height="130" fill="var(--surface)"/>
+              <rect class="liquid" id="liquid" x="30" y="80" width="130" height="90" fill="#5a3522"/>
+            </g>
+            <path d="M40 40 H150 L138 140 Q136 160 118 160 H72 Q54 160 52 140 Z"
+                  fill="none" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/>
+            <rect x="62" y="168" width="66" height="6" rx="3" fill="var(--ink)"/>
+          </svg>
+
+          <div class="row">
+            <label for="drink">Drink</label>
+            <select id="drink" class="select"></select>
+          </div>
+
+          <fieldset>
+            <legend>Size</legend>
+            <div class="options" id="sizeOptions"></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Milk</legend>
+            <div class="options" id="milkOptions"></div>
+          </fieldset>
+
+          <div class="builder-footer">
+            <strong id="builderPrice">$0.00</strong>
+            <button class="btn" id="builderAdd">Add to order</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Menu -->
+      <section class="menu" id="menu">
+        <h2>Menu</h2>
+        <div class="tabs" id="tabs" role="group" aria-label="Filter menu"></div>
+        <div class="grid" id="grid"></div>
+      </section>
+    </main>
+
+    <!-- Visit info -->
+    <div class="visit">
+      <div>
+        <h3>Find us</h3>
+        Street 315, Sen Sok<br>Phnom Penh, Cambodia
+      </div>
+      <div>
+        <h3>Hours</h3>
+        Every day, 6:30 am to 8:00 pm
+      </div>
+      <div>
+        <h3>Pick-up</h3>
+        Orders are ready in about 8 minutes. Pay at the counter.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Order dialog -->
+  <dialog id="cart" aria-labelledby="cartTitle">
+    <div class="dialog-header">
+      <h2 class="dialog-title" id="cartTitle">Your order</h2>
+      <button class="pill" id="closeCart">Close</button>
+    </div>
+
+    <div id="lines"></div>
+
+    <div class="total">
+      <span>Total</span>
+      <span id="total">$0.00</span>
+    </div>
+    <button class="btn btn-full" id="checkout">Place order</button>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

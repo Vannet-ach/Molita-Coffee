@@ -1,0 +1,522 @@
+/* ==========================================================================
+   Molita Coffee
+   1. Theme variables   2. Base   3. Header   4. Hero & builder
+   5. Menu              6. Visit  7. Order dialog   8. Toast   9. Responsive
+   ========================================================================== */
+
+
+/* 1. Theme variables
+   -------------------------------------------------------------------------- */
+
+:root {
+  --bg: #e8eee9;
+  --surface: #f6f9f6;
+  --ink: #16352a;
+  --muted: #55695f;
+  --line: #c6d3ca;
+  --accent: #b3262f;
+  --accent-ink: #fff;
+  --green: #1f5a43;
+
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
+
+/* Dark values: follow the system unless the user picked light */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1f19;
+    --surface: #17302560;
+    --ink: #e6efe9;
+    --muted: #9bb2a6;
+    --line: #2c4a3d;
+    --accent: #e0555d;
+    --accent-ink: #1a0608;
+    --green: #7fc4a2;
+    color-scheme: dark;
+  }
+}
+
+/* Dark values: user picked dark with the Theme button */
+:root[data-theme="dark"] {
+  --bg: #0f1f19;
+  --surface: #17302560;
+  --ink: #e6efe9;
+  --muted: #9bb2a6;
+  --line: #2c4a3d;
+  --accent: #e0555d;
+  --accent-ink: #1a0608;
+  --green: #7fc4a2;
+  color-scheme: dark;
+}
+
+
+/* 2. Base
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Figtree, system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: "Bricolage Grotesque", Georgia, sans-serif;
+  line-height: 1.05;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 13px 22px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn:hover {
+  filter: brightness(1.08);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.pill {
+  padding: 8px 16px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  font-weight: 600;
+}
+
+.pill:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+
+/* 3. Header
+   -------------------------------------------------------------------------- */
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+}
+
+.logo {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.header-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.count {
+  display: inline-block;
+  min-width: 22px;
+  margin-left: 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+
+/* 4. Hero & builder
+   -------------------------------------------------------------------------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 40px;
+  align-items: center;
+  padding: 36px 0 64px;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.hero p {
+  max-width: 46ch;
+  margin: 20px 0 28px;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.builder {
+  padding: 24px;
+  border: 1.5px solid var(--line);
+  border-radius: 28px;
+  background: var(--surface);
+}
+
+.builder h2 {
+  margin-bottom: 4px;
+  font-size: 1.4rem;
+}
+
+.cup {
+  display: block;
+  width: 190px;
+  height: 170px;
+  margin: 6px auto 10px;
+}
+
+.liquid {
+  transition: y 0.45s ease, height 0.45s ease, fill 0.45s ease;
+}
+
+.row {
+  margin: 12px 0;
+}
+
+.row > label,
+legend {
+  display: block;
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+fieldset {
+  margin: 12px 0;
+  padding: 0;
+  border: 0;
+}
+
+.select {
+  width: 100%;
+  padding: 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+
+/* Radio buttons styled as chips */
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.options input {
+  position: absolute;
+  opacity: 0;
+}
+
+.options label {
+  padding: 7px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.options input:checked + label {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.options input:focus-visible + label {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.options input:disabled + label {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.builder-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+}
+
+.builder-footer strong {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 1.8rem;
+}
+
+
+/* 5. Menu
+   -------------------------------------------------------------------------- */
+
+.menu {
+  padding: 24px 0 64px;
+}
+
+.menu h2 {
+  margin-bottom: 18px;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.tabs button {
+  padding: 7px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  font-weight: 500;
+}
+
+.tabs button[aria-pressed="true"] {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--bg);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.item .dot {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+}
+
+.item h3 {
+  font-size: 1.2rem;
+}
+
+.item p {
+  flex: 1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.item .foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.item .price {
+  font-weight: 600;
+}
+
+.add {
+  padding: 6px 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  background: transparent;
+  font-weight: 600;
+}
+
+.add:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+
+/* 6. Visit info
+   -------------------------------------------------------------------------- */
+
+.visit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  padding: 36px 0 48px;
+  border-top: 1.5px solid var(--line);
+  color: var(--muted);
+}
+
+.visit h3 {
+  margin-bottom: 6px;
+  color: var(--ink);
+  font-size: 1.1rem;
+}
+
+
+/* 7. Order dialog
+   -------------------------------------------------------------------------- */
+
+dialog {
+  width: min(440px, calc(100% - 28px));
+  padding: 22px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+dialog::backdrop {
+  background: rgba(10, 20, 15, 0.55);
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.dialog-title {
+  font-size: 1.6rem;
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.line small {
+  display: block;
+  color: var(--muted);
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qty button {
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: transparent;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.empty {
+  padding: 18px 0;
+  color: var(--muted);
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  margin: 16px 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+
+/* 8. Toast
+   -------------------------------------------------------------------------- */
+
+.toast {
+  position: fixed;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  z-index: 20;
+  max-width: calc(100% - 32px);
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--bg);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 30px);
+  transition: 0.3s;
+}
+
+.toast.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+
+/* 9. Responsive & accessibility
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
